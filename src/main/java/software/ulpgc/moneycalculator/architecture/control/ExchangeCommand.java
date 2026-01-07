@@ -4,6 +4,9 @@ import software.ulpgc.moneycalculator.architecture.io.ExchangeRateLoader;
 import software.ulpgc.moneycalculator.architecture.model.Currency;
 import software.ulpgc.moneycalculator.architecture.model.ExchangeRate;
 import software.ulpgc.moneycalculator.architecture.model.Money;
+import software.ulpgc.moneycalculator.architecture.ui.CurrencyDialog;
+import software.ulpgc.moneycalculator.architecture.ui.MoneyDialog;
+import software.ulpgc.moneycalculator.architecture.ui.MoneyDisplay;
 
 public class ExchangeCommand implements Command {
     private final MoneyDialog moneyDialog;
