@@ -1,4 +1,4 @@
-package software.ulpgc.moneycalculator.application;
+package software.ulpgc.moneycalculator.application.mock;
 
 import software.ulpgc.moneycalculator.architecture.io.ExchangeRateLoader;
 import software.ulpgc.moneycalculator.architecture.model.Currency;

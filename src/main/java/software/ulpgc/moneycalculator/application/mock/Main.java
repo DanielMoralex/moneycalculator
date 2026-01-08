@@ -1,4 +1,4 @@
-package software.ulpgc.moneycalculator.application;
+package software.ulpgc.moneycalculator.application.mock;
 
 import software.ulpgc.moneycalculator.architecture.control.Command;
 import software.ulpgc.moneycalculator.architecture.control.ExchangeCommand;
@@ -23,7 +23,8 @@ public class Main {
     }
 
     private static MoneyDisplay moneyDisplay() {
-        return System.out::println;
+        return (exchange) -> System.out.println(exchange)
+                ;
     }
 
     private static CurrencyDialog currencyDialog(List<Currency> currencies) {
