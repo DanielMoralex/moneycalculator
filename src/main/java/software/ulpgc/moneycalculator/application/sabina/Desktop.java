@@ -26,30 +26,52 @@ public class Desktop extends JFrame {
         this.currencies = currencies;
         this.setTitle("Money Calculator");
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        this.setSize(1000, 1000);
+        this.setSize(400, 250);
         this.setLocationRelativeTo(null);
         this.setLayout(new BorderLayout());
-        this.getContentPane().add(panel());
+        this.getContentPane().add(mainpanel());
     }
 
-    private JPanel panel() {
-        JPanel panel = new JPanel();
-        panel.setLayout(new FlowLayout(FlowLayout.CENTER));
-        panel.setBackground(Color.LIGHT_GRAY);
-        panel.add(inputAmount = amountInput());
-        panel.add(inputCurrency = currencySelector());
-        panel.add(outputAmount = amountOutput());
-        panel.add(outputCurrency = currencySelector());
-        panel.add(calculateButton());
+    private JPanel mainpanel() {
+        JPanel panel = new JPanel(new BorderLayout(10, 10));
+        panel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        panel.setBackground(Color.WHITE);
+
+        panel.add(inputPanel(), BorderLayout.NORTH);
+        panel.add(outputPanel(), BorderLayout.CENTER);
+        panel.add(calculateButton(), BorderLayout.SOUTH);
+
         return panel;
     }
 
-    private JTextField amountInput() {
-        return new JTextField(20);
+    private JPanel inputPanel() {
+        JPanel panel = new JPanel(new GridLayout(2, 2, 10, 10));
+        panel.setBackground(Color.WHITE);
+
+        panel.add(new JLabel("Cantidad:"));
+        panel.add(inputAmount = new JTextField());
+
+        panel.add(new JLabel("Moneda origen:"));
+        panel.add(inputCurrency = currencySelector());
+
+        return panel;
+    }
+
+    private JPanel outputPanel() {
+        JPanel panel = new JPanel(new GridLayout(2, 2, 10, 10));
+        panel.setBackground(Color.WHITE);
+
+        panel.add(new JLabel("Resultado:"));
+        panel.add(outputAmount = amountOutput());
+
+        panel.add(new JLabel("Moneda destino:"));
+        panel.add(outputCurrency = currencySelector());
+
+        return panel;
     }
 
     private JTextField amountOutput() {
-        JTextField textField = new JTextField(20);
+        JTextField textField = new JTextField();
         textField.setEditable(false);
         return textField;
     }
@@ -59,8 +81,13 @@ public class Desktop extends JFrame {
     }
 
     private Component calculateButton() {
-        JButton button = new JButton("Calculate");
-        button.addActionListener(e -> commands.get("calculate").execute());
+        JButton button = new JButton("Calcular");
+        button.setFont(new Font("Arial", Font.BOLD, 14));
+        button.setBackground(new Color(0, 120, 215));
+        button.setForeground(Color.WHITE);
+        button.setFocusPainted(false);
+
+        button.addActionListener(e -> commands.get("exchange").execute());
         return button;
     }
 
@@ -81,7 +108,7 @@ public class Desktop extends JFrame {
     }
 
     private double inputAmount() {
-        return Double.parseDouble(amountInput().getText());
+        return Double.parseDouble(inputAmount.getText());
     }
 
     private Currency inputCurrency() {
@@ -91,6 +118,5 @@ public class Desktop extends JFrame {
     private Currency outputCurrency() {
         return (Currency) outputCurrency.getSelectedItem();
     }
-
 
 }

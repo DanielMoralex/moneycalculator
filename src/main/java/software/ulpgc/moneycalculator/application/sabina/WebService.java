@@ -102,7 +102,8 @@ public class WebService {
         }
 
         private double readExchangeRate(String json) {
-            return new Gson().fromJson(json, Double.class);
+            JsonObject jsonObject = new Gson().fromJson(json, JsonObject.class);
+            return jsonObject.get("conversion_rate").getAsDouble();
         }
 
     }
